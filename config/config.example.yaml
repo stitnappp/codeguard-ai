@@ -1,0 +1,47 @@
+# CodeGuard AI Configuration
+# Copy to config.yaml and fill in your API key
+
+api:
+  provider: xiaomi_mimo
+  base_url: https://api.xiaomimimo.com/v1
+  api_key: ${MIMO_API_KEY}  # Set via environment variable
+  model: MiMo-V2.5-Pro
+  max_tokens: 8192
+  temperature: 0.1  # Low temperature for security analysis
+  max_retries: 3
+  timeout: 120
+
+agents:
+  orchestrator:
+    max_parallel: 4
+    timeout: 600
+  planner:
+    reasoning_depth: deep  # deep = more tokens, better analysis
+  analyzer:
+    multi_turn: true
+    max_iterations: 5
+  fixer:
+    validate_fixes: true
+    generate_tests: true
+
+scanning:
+  severity_threshold: low  # low, medium, high, critical
+  max_file_size: 1048576   # 1MB
+  exclude_patterns:
+    - "node_modules/**"
+    - ".git/**"
+    - "vendor/**"
+    - "__pycache__/**"
+    - ".venv/**"
+    - "venv/**"
+    - "dist/**"
+    - "build/**"
+  compliance:
+    - owasp-top10
+    - cwe-top25
+
+reporting:
+  format: html
+  include_fix_suggestions: true
+  include_executive_summary: true
+  trend_analysis: true
